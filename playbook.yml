@@ -1,0 +1,31 @@
+- name: Apache installation variables
+  hosts: web
+  become: yes
+  vars_files:
+        - vars.yml
+  tasks:
+   - name: Install web package
+     apt:
+      name: "{{ web_package }}"
+      state: present
+                                       
+   - name: Start web service                 
+     service:                                              
+       name: "{{ web_service }}"                                    
+       state: started
+       enabled: yes                                                             
+
+   - name: Deploy web page                                                                   
+     copy:                                                                                         
+      content: "{{ web_content }}"                                                                              
+      dest: /var/www/html/index.html
+     notify: Restart nginx
+  handlers:
+     - name: Restart nginx
+       service:
+         name: nginx
+         state: restarted
+
+
+
+

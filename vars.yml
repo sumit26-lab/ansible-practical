@@ -1,0 +1,5 @@
+
+web_package: nginx
+web_service: nginx
+web_content: "Hello from Ansible Variables and Handlers Demo By sumit singh chouhan"
+
